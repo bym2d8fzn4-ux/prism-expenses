@@ -1803,7 +1803,8 @@ h2 {
 }
 
 .page-shell {
-  max-width: 430px;
+  max-width: 1024px;
+  container-type: inline-size;
 }
 
 .top-bar {
@@ -2572,5 +2573,109 @@ h2 {
 @media (max-width: 480px) {
   .option-add-form {
     grid-template-columns: 1fr;
+  }
+}
+
+.page-shell,
+.report-modal,
+.image-modal {
+  padding-left: max(14px, env(safe-area-inset-left));
+  padding-right: max(14px, env(safe-area-inset-right));
+}
+
+.ledger-controls {
+  display: grid;
+  gap: 10px;
+}
+
+.compact-layout,
+.native-editor-stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.native-editor-page {
+  max-width: 1024px;
+  padding-top: max(14px, env(safe-area-inset-top));
+}
+
+.native-editor-toolbar {
+  margin-bottom: 16px;
+}
+
+.native-file-card .photo-preview[hidden] {
+  display: none;
+}
+
+.native-file-card .photo-preview img {
+  object-fit: contain;
+}
+
+.menu-popover {
+  max-height: calc(100dvh - 120px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+
+.image-modal,
+.report-modal {
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.image-modal-card,
+.report-modal-card {
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.image-modal-frame {
+  min-height: 0;
+  height: 60dvh;
+}
+
+.status-tile .summary-label {
+  white-space: normal;
+}
+
+.status-tile {
+  min-height: 76px;
+  padding: 9px 8px;
+}
+
+.status-tile .summary-label {
+  margin-bottom: 4px;
+}
+
+.grouping-button {
+  min-height: 44px;
+}
+
+.native-row input,
+.native-row select,
+.native-row textarea,
+.native-add-row input {
+  font-size: 1rem;
+}
+
+@container (min-width: 37rem) {
+  .compact-layout,
+  .native-editor-stack {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+    gap: 16px;
+  }
+
+  .native-file-card {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  .native-fields-card,
+  .native-details-card {
+    grid-column: 2;
+  }
+
+  .native-file-card .photo-preview img {
+    max-height: 64dvh;
   }
 }
