@@ -2285,17 +2285,14 @@ h2 {
   padding: 20px;
 }
 
-.native-details-card summary {
+.native-details-card h2 {
+  margin: 0;
   padding: 0 0 14px;
   color: #8d8d93;
-  cursor: default;
-  pointer-events: none;
+  font-family: inherit;
+  letter-spacing: normal;
   font-size: 1.02rem;
   font-weight: 800;
-}
-
-.native-details-card[open] summary {
-  border-bottom: 0;
 }
 
 .native-details-card .optional-grid {
@@ -2323,24 +2320,20 @@ h2 {
 
 .status-tile {
   min-width: 0;
-  overflow: hidden;
 }
 
 .status-tile .summary-value {
-  max-width: 100%;
-  overflow: hidden;
   font-size: clamp(1rem, 4vw, 1.16rem);
-  line-height: 1.08;
-  letter-spacing: -0.06em;
-  white-space: nowrap;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
 }
 
 .status-tile .summary-label,
+.status-tile .summary-value,
 .status-tile .summary-meta {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 380px) {
@@ -2586,6 +2579,8 @@ h2 {
 .ledger-controls {
   display: grid;
   gap: 10px;
+  min-width: 0;
+  container: ledger-controls / inline-size;
 }
 
 .compact-layout,
@@ -2633,10 +2628,6 @@ h2 {
   height: 60dvh;
 }
 
-.status-tile .summary-label {
-  white-space: normal;
-}
-
 .status-tile {
   min-height: 76px;
   padding: 9px 8px;
@@ -2644,6 +2635,27 @@ h2 {
 
 .status-tile .summary-label {
   margin-bottom: 4px;
+}
+
+@container ledger-controls (max-width: 23rem) {
+  .status-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .status-tile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(55%);
+    grid-template-areas: "label amount" "count amount";
+    align-items: center;
+    gap: 1px 8px;
+    min-height: 44px;
+    padding: 5px 10px;
+  }
+
+  .status-tile .summary-label { grid-area: label; margin: 0; }
+  .status-tile .summary-meta { grid-area: count; margin: 0; }
+  .status-tile .summary-value { grid-area: amount; text-align: right; }
 }
 
 .grouping-button {

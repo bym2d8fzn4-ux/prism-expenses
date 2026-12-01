@@ -68,7 +68,6 @@ const elements = {
   submittedDate: document.querySelector("#submitted-date"),
   paidDateField: document.querySelector("#paid-date-field"),
   reimbursedDate: document.querySelector("#reimbursed-date"),
-  optionalDetails: document.querySelector("#optional-details"),
   photo: document.querySelector("#photo"),
   fileButtonLabel: document.querySelector("#file-button-label"),
   photoPreview: document.querySelector("#photo-preview"),
@@ -218,14 +217,13 @@ function populateForm(expense) {
   elements.tripNumber.value = expense.tripNumber || "";
   elements.aircraft.value = expense.aircraft || "";
   elements.date.value = expense.date;
-  elements.location.value = expense.location;
-  elements.notes.value = expense.notes;
+  elements.location.value = expense.location || "";
+  elements.notes.value = expense.notes || "";
   elements.submittedDate.value = expense.submittedDate;
   elements.reimbursedDate.value = expense.reimbursedDate;
   elements.existingPhoto.value = expense.photoDataUrl || "";
   state.currentPhotoDataUrl = expense.photoDataUrl || "";
   state.dateSeededByApp = false;
-  elements.optionalDetails.open = hasOptionalDetails(expense);
   renderPhotoPreview(expense.photoDataUrl || "");
   setAutofillAvailability(Boolean(expense.photoDataUrl));
   if (expense.photoDataUrl) {
@@ -1242,16 +1240,6 @@ function suggestCategory(merchant, rawText) {
   }
 
   return "Miscellaneous";
-}
-
-function hasOptionalDetails(expense) {
-  return Boolean(
-      expense.location ||
-      expense.aircraft ||
-      expense.notes ||
-      expense.submittedDate ||
-      expense.reimbursedDate
-  );
 }
 
 async function useCurrentLocation() {
